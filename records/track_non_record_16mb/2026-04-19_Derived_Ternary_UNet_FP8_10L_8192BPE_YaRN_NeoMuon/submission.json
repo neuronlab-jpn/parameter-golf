@@ -1,0 +1,12 @@
+{
+  "author": "Ciprian-Florin Ifrim",
+  "github_id": "CiprianFlorin-Ifrim",
+  "name": "Derived Non-record: 73.7M Ternary U-Net — BitNet b1.58 + NeoMuon + 4x relu2 MLP + FP8 QAT + Base-3 LZMA",
+  "blurb": "Derived non-record 16MB packaging candidate for the historical 10L 768d ternary U-Net transformer with relu2 4x MLP, factored tied embedding (254-dim), FP8 QAT, poly5 softcap, YaRN 2048, NeoMuon optimizer, and base-3 plus LZMA compression. Canonical packaged score uses seed 42 (val_bpb 1.1565); the historical 3-seed mean is 1.1570 (std 0.0007). Score ownership stays with the original author; this folder packages reproduction and compliance work before a fresh rerun.",
+  "date": "2026-04-19T00:00:00Z",
+  "val_loss": 2.9869,
+  "val_bpb": 1.1565,
+  "bytes_model_ternary_lzma": 15923000,
+  "bytes_total": 15995187,
+  "bytes_code": 72187
+}
