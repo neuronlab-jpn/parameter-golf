@@ -1,0 +1,513 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>NEURON An Tâm — Khám bệnh trực tuyến bằng tiếng Việt</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root{
+    --green:#00A870;
+    --green-bright:#00C283;
+    --green-deep:#007A54;
+    --green-ink:#0B3B2C;
+    --mint:#E6F6EE;
+    --mint-soft:#F2FBF6;
+    --blue:#2E9BD6;
+    --blue-soft:#E4F3FC;
+    --coral:#FF8A5C;
+    --sun:#FFC94D;
+    --card:#FFFFFF;
+    --page-bg:#DCEFE4;
+    --shadow:0 10px 30px rgba(11,59,44,.10);
+    --radius:26px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --page-bg:#0A241A; }
+  }
+  :root[data-theme="dark"]{ --page-bg:#0A241A; }
+  :root[data-theme="light"]{ --page-bg:#DCEFE4; }
+
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  html{ -webkit-text-size-adjust:100%; }
+  body{
+    background:var(--page-bg);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", Arial, sans-serif;
+    color:var(--green-ink);
+    line-height:1.6;
+    padding:0;
+  }
+  .frame{
+    max-width:480px;
+    margin:0 auto;
+    background:#fff;
+    min-height:100vh;
+    box-shadow:0 0 60px rgba(11,59,44,.25);
+    overflow:hidden;
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    background:
+      radial-gradient(circle at 85% 8%, rgba(255,255,255,.18) 0 90px, transparent 91px),
+      radial-gradient(circle at 8% 30%, rgba(255,255,255,.12) 0 60px, transparent 61px),
+      linear-gradient(160deg, #00C283 0%, #00A870 45%, #0E8FA8 115%);
+    color:#fff;
+    padding:34px 28px 0;
+    overflow:hidden;
+  }
+  .logo-row{
+    display:flex; align-items:center; gap:10px;
+    margin-bottom:30px;
+  }
+  .logo-mark{
+    width:42px; height:42px; flex:none;
+    background:#fff; border-radius:14px;
+    display:grid; place-items:center;
+    box-shadow:0 4px 14px rgba(0,0,0,.15);
+  }
+  .logo-name{
+    font-weight:800; font-size:19px; letter-spacing:.02em;
+    line-height:1.15;
+  }
+  .logo-name small{
+    display:block; font-weight:700; font-size:12px;
+    color:#CFF5E4; letter-spacing:.14em;
+  }
+  .hero h1{
+    font-size:31px; line-height:1.3; font-weight:800;
+    text-wrap:balance;
+    margin-bottom:18px;
+    text-shadow:0 2px 12px rgba(0,90,60,.25);
+  }
+  .hero .sub{
+    font-size:16.5px; font-weight:600; color:#EAFBF3;
+    max-width:34ch;
+  }
+  .hero .sub + .sub{ margin-top:10px; font-weight:500; color:#D7F4E6; }
+  .hero-art{ display:block; width:100%; margin:10px auto -6px; }
+  .float{ animation:float 5s ease-in-out infinite; }
+  .float.slow{ animation-duration:7s; }
+  @keyframes float{ 0%,100%{ transform:translateY(0) } 50%{ transform:translateY(-8px) } }
+  @media (prefers-reduced-motion: reduce){
+    .float{ animation:none; }
+    .reveal{ opacity:1 !important; transform:none !important; transition:none !important; }
+  }
+  .hero-wave{ display:block; width:100%; margin-top:-2px; background:linear-gradient(160deg,#079B87 0%, #0E8FA8 100%); }
+
+  /* ---------- SHARED ---------- */
+  section{ padding:52px 26px; }
+  .eyebrow-dot{
+    width:52px; height:6px; border-radius:99px;
+    background:linear-gradient(90deg,var(--green-bright),var(--blue));
+    margin:0 auto 18px;
+  }
+  h2{
+    font-size:24px; line-height:1.35; font-weight:800;
+    text-align:center; text-wrap:balance;
+    margin-bottom:30px;
+  }
+  .reveal{ opacity:0; transform:translateY(22px); transition:opacity .6s ease, transform .6s ease; }
+  .reveal.in{ opacity:1; transform:none; }
+
+  /* ---------- EMPATHY ---------- */
+  .empathy{ background:#fff; }
+  .worry-list{ list-style:none; display:flex; flex-direction:column; gap:14px; }
+  .worry-list li{
+    display:flex; align-items:flex-start; gap:14px;
+    background:var(--mint-soft);
+    border:2px solid #DDF2E7;
+    border-radius:20px;
+    padding:16px 18px;
+    font-size:16px; font-weight:600;
+  }
+  .checkbox{
+    flex:none; width:30px; height:30px; margin-top:1px;
+    background:#fff; border:2.5px solid var(--green);
+    border-radius:9px;
+    display:grid; place-items:center;
+  }
+
+  /* ---------- STEPS ---------- */
+  .steps{ background:linear-gradient(180deg,var(--mint) 0%, #EDf9F3 100%); }
+  .step-track{ position:relative; padding-left:6px; }
+  .step-track::before{
+    content:""; position:absolute; left:33px; top:28px; bottom:28px;
+    border-left:3px dashed #9BDCC1;
+  }
+  .step{
+    position:relative;
+    display:flex; align-items:center; gap:16px;
+    margin-bottom:16px;
+  }
+  .step:last-child{ margin-bottom:0; }
+  .step-num{
+    position:relative; z-index:1;
+    flex:none; width:56px; height:56px;
+    background:linear-gradient(150deg,var(--green-bright),var(--green-deep));
+    color:#fff; font-weight:800; font-size:22px;
+    border-radius:50%;
+    display:grid; place-items:center;
+    box-shadow:0 6px 16px rgba(0,140,95,.35);
+  }
+  .step:nth-child(4) .step-num,
+  .step:nth-child(5) .step-num{
+    background:linear-gradient(150deg,#4FB6E8,var(--blue));
+    box-shadow:0 6px 16px rgba(46,155,214,.35);
+  }
+  .step-card{
+    flex:1;
+    background:var(--card); border-radius:20px;
+    padding:15px 18px;
+    box-shadow:var(--shadow);
+    display:flex; align-items:center; gap:12px;
+    font-size:15.5px; font-weight:700; line-height:1.45;
+  }
+  .step-emoji{ font-size:27px; flex:none; }
+
+  /* ---------- FEATURES ---------- */
+  .features{ background:#fff; }
+  .feature-grid{ display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  .feature-card{
+    background:var(--mint-soft);
+    border:2px solid #E0F3E9;
+    border-radius:var(--radius);
+    padding:22px 16px 20px;
+    text-align:center;
+    display:flex; flex-direction:column; align-items:center; gap:10px;
+  }
+  .feature-card:nth-child(2){ background:var(--blue-soft); border-color:#D3EAF8; }
+  .feature-card:nth-child(3){ background:#FFF6E8; border-color:#F7E8CC; }
+  .feature-card:nth-child(4){ background:var(--blue-soft); border-color:#D3EAF8; }
+  .feature-icon{
+    width:74px; height:74px; border-radius:50%;
+    background:#fff;
+    display:grid; place-items:center;
+    font-size:38px;
+    box-shadow:0 6px 18px rgba(11,59,44,.10);
+  }
+  .feature-card h3{ font-size:16.5px; font-weight:800; line-height:1.3; }
+  .feature-card p{ font-size:13.5px; font-weight:500; color:#33604F; line-height:1.55; }
+
+  /* ---------- PHARMACY ---------- */
+  .pharmacy{ background:linear-gradient(180deg,var(--blue-soft), #EFF8FD); }
+  .chain{ display:flex; flex-direction:column; align-items:center; gap:0; margin-bottom:28px; }
+  .chain-chip{
+    display:flex; align-items:center; gap:12px;
+    background:#fff; border-radius:99px;
+    padding:12px 26px 12px 14px;
+    min-width:230px;
+    box-shadow:0 8px 20px rgba(24,90,130,.12);
+    font-weight:800; font-size:17px;
+  }
+  .chain-ico{
+    width:44px; height:44px; flex:none; border-radius:50%;
+    display:grid; place-items:center; font-size:23px;
+    background:var(--mint);
+  }
+  .chain-chip.blue .chain-ico{ background:var(--blue-soft); }
+  .chain-chip.warm .chain-ico{ background:#FFF1DC; }
+  .chain-arrow{ padding:7px 0; color:var(--blue); }
+  .pharmacy-copy{
+    background:#fff; border-radius:var(--radius);
+    padding:24px 24px;
+    box-shadow:var(--shadow);
+    font-size:15.5px; font-weight:500; text-align:center;
+    color:#1E4B63;
+  }
+  .pharmacy-copy p + p{ margin-top:12px; }
+  .pharmacy-copy strong{ color:#14618F; font-weight:800; }
+
+  /* ---------- SAFETY ---------- */
+  .safety{ background:#fff; }
+  .shield-wrap{ display:grid; place-items:center; margin-bottom:22px; }
+  .safety-list{ list-style:none; display:flex; flex-direction:column; gap:12px; }
+  .safety-list li{
+    display:flex; align-items:flex-start; gap:13px;
+    padding:14px 18px;
+    border-radius:18px;
+    background:var(--mint-soft);
+    font-size:15.5px; font-weight:600;
+  }
+  .tick{
+    flex:none; width:26px; height:26px; margin-top:2px;
+    border-radius:50%;
+    background:var(--green);
+    display:grid; place-items:center;
+  }
+
+  /* ---------- CLOSING ---------- */
+  .closing{
+    background:
+      radial-gradient(circle at 15% 15%, rgba(255,255,255,.10) 0 70px, transparent 71px),
+      radial-gradient(circle at 90% 80%, rgba(255,255,255,.08) 0 90px, transparent 91px),
+      linear-gradient(165deg,#00805B 0%, #045E4B 60%, #0A4A52 110%);
+    color:#fff;
+    text-align:center;
+    padding:60px 30px 56px;
+  }
+  .closing .logo-mark{ margin:0 auto 16px; width:58px; height:58px; border-radius:19px; }
+  .closing .brand{
+    font-size:30px; font-weight:800; letter-spacing:.01em;
+    margin-bottom:6px;
+  }
+  .closing .tagline{
+    font-size:17px; font-weight:700; color:#B9EFD8;
+    margin-bottom:30px;
+  }
+  .closing-lines{
+    display:flex; flex-direction:column; gap:12px;
+    max-width:33ch; margin:0 auto;
+  }
+  .closing-lines p{
+    font-size:16px; font-weight:600; color:#EAFBF3;
+    background:rgba(255,255,255,.09);
+    border:1px solid rgba(255,255,255,.16);
+    border-radius:16px;
+    padding:13px 18px;
+  }
+  .closing-lines p:last-child{
+    background:#fff; color:var(--green-deep);
+    font-weight:800;
+    box-shadow:0 10px 26px rgba(0,0,0,.25);
+  }
+</style>
+
+<div class="frame">
+
+  <!-- ================= HERO ================= -->
+  <header class="hero">
+    <div class="logo-row">
+      <span class="logo-mark" aria-hidden="true">
+        <svg width="26" height="26" viewBox="0 0 26 26">
+          <path d="M13 2 C17 6 21 9 21 14 A8 8 0 0 1 5 14 C5 9 9 6 13 2 Z" fill="#00A870"/>
+          <rect x="11.6" y="10" width="2.8" height="9" rx="1.4" fill="#fff"/>
+          <rect x="8.5" y="13.1" width="9" height="2.8" rx="1.4" fill="#fff"/>
+        </svg>
+      </span>
+      <span class="logo-name">NEURON An Tâm<small>TELEMEDICINE</small></span>
+    </div>
+
+    <h1>Khám bệnh trực tuyến bằng tiếng Việt tại Nhật Bản</h1>
+    <p class="sub">Bạn chỉ cần tập trung vào sức khỏe.</p>
+    <p class="sub">NEURON An Tâm sẽ đồng hành cùng bạn từ lúc đặt lịch đến khi nhận thuốc.</p>
+
+    <!-- Cô gái gọi video với bác sĩ -->
+    <svg class="hero-art" viewBox="0 0 400 275" role="img" aria-label="Một bạn trẻ người Việt đang khám bệnh qua video với bác sĩ bằng điện thoại">
+      <ellipse cx="200" cy="252" rx="165" ry="16" fill="rgba(0,60,45,.18)"/>
+
+      <!-- floating leaves -->
+      <g class="float slow" opacity=".85">
+        <ellipse cx="42" cy="60" rx="13" ry="7" fill="#7FE6BE" transform="rotate(-30 42 60)"/>
+        <ellipse cx="368" cy="95" rx="11" ry="6" fill="#8FE9F2" transform="rotate(25 368 95)"/>
+        <circle cx="358" cy="38" r="6" fill="#FFD97A"/>
+        <circle cx="26" cy="130" r="5" fill="#8FE9F2"/>
+      </g>
+
+      <!-- PHONE with doctor -->
+      <g class="float">
+        <rect x="218" y="28" width="128" height="212" rx="24" fill="#0B3B2C"/>
+        <rect x="226" y="36" width="112" height="196" rx="17" fill="#EAFBF3"/>
+        <rect x="226" y="36" width="112" height="196" rx="17" fill="url(#none)"/>
+        <!-- doctor -->
+        <circle cx="282" cy="112" r="34" fill="#F6C99F"/>
+        <path d="M248 108 C248 84 262 72 282 72 C302 72 316 84 316 108 C316 96 306 90 282 90 C258 90 248 96 248 108 Z" fill="#233229"/>
+        <circle cx="270" cy="112" r="3.4" fill="#233229"/>
+        <circle cx="294" cy="112" r="3.4" fill="#233229"/>
+        <path d="M273 126 Q282 133 291 126" stroke="#233229" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <!-- white coat -->
+        <path d="M240 208 C240 170 258 156 282 156 C306 156 324 170 324 208 L324 224 L240 224 Z" fill="#fff"/>
+        <path d="M272 156 L282 172 L292 156" fill="#2E9BD6"/>
+        <!-- stethoscope -->
+        <path d="M266 168 C266 186 278 192 284 192" stroke="#2E9BD6" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <circle cx="288" cy="193" r="6" fill="#2E9BD6"/>
+        <!-- call UI -->
+        <rect x="252" y="210" width="60" height="4" rx="2" fill="#BFE9D6"/>
+        <circle cx="282" cy="52" r="6" fill="#00C283"/>
+        <!-- medical cross badge -->
+        <g>
+          <circle cx="340" cy="44" r="17" fill="#00C283" stroke="#fff" stroke-width="4"/>
+          <rect x="337.5" y="36" width="5" height="16" rx="2.5" fill="#fff"/>
+          <rect x="332" y="41.5" width="16" height="5" rx="2.5" fill="#fff"/>
+        </g>
+      </g>
+
+      <!-- WOMAN -->
+      <g>
+        <!-- hair back -->
+        <path d="M84 118 C84 84 106 66 132 66 C158 66 180 84 180 118 L180 176 L84 176 Z" fill="#26221F"/>
+        <!-- neck & face -->
+        <rect x="120" y="128" width="24" height="26" rx="10" fill="#F2BE93"/>
+        <circle cx="132" cy="110" r="34" fill="#F6C99F"/>
+        <!-- fringe -->
+        <path d="M99 104 C100 80 114 72 132 72 C150 72 164 80 165 104 C160 90 150 88 132 88 C114 88 104 90 99 104 Z" fill="#26221F"/>
+        <circle cx="120" cy="110" r="3.4" fill="#233229"/>
+        <circle cx="144" cy="110" r="3.4" fill="#233229"/>
+        <circle cx="112" cy="120" r="4.6" fill="#FCA98C" opacity=".65"/>
+        <circle cx="152" cy="120" r="4.6" fill="#FCA98C" opacity=".65"/>
+        <path d="M123 124 Q132 132 141 124" stroke="#233229" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <!-- body: áo cam ấm áp -->
+        <path d="M84 252 C84 196 104 150 132 150 C160 150 180 196 180 252 Z" fill="#FF8A5C"/>
+        <path d="M84 252 C84 196 104 150 132 150 C136 150 140 151 143 153 C124 162 112 200 110 252 Z" fill="#F0764A"/>
+        <!-- waving arm -->
+        <path d="M162 168 C182 160 196 142 200 122" stroke="#FF8A5C" stroke-width="17" fill="none" stroke-linecap="round"/>
+        <circle cx="203" cy="116" r="11" fill="#F6C99F"/>
+      </g>
+
+      <!-- heart bubble between them -->
+      <g class="float slow">
+        <path d="M186 58 h44 a12 12 0 0 1 12 12 v20 a12 12 0 0 1 -12 12 h-22 l-10 12 v-12 h-12 a12 12 0 0 1 -12 -12 v-20 a12 12 0 0 1 12 -12 Z" fill="#fff"/>
+        <path d="M208 92 C202 86 196 82 196 75.5 C196 70.5 200 68 204 68 C206 68 208 70 208 71 C208 70 210 68 212 68 C216 68 220 70.5 220 75.5 C220 82 214 86 208 92 Z" fill="#FF6B6B"/>
+      </g>
+    </svg>
+  </header>
+  <svg class="hero-wave" viewBox="0 0 480 44" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 44 L0 24 C90 -4 200 34 300 18 C370 8 430 12 480 26 L480 44 Z" fill="#ffffff"/>
+  </svg>
+
+  <!-- ================= EMPATHY ================= -->
+  <section class="empathy">
+    <div class="eyebrow-dot reveal"></div>
+    <h2 class="reveal">Bạn có từng gặp những khó khăn này?</h2>
+    <ul class="worry-list">
+      <li class="reveal"><span class="checkbox" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 17 17"><path d="M3 9 L7 13 L14 4.5" stroke="#00A870" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Lo lắng vì không nói được tiếng Nhật khi đi khám</li>
+      <li class="reveal"><span class="checkbox" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 17 17"><path d="M3 9 L7 13 L14 4.5" stroke="#00A870" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Không biết phải mô tả triệu chứng như thế nào</li>
+      <li class="reveal"><span class="checkbox" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 17 17"><path d="M3 9 L7 13 L14 4.5" stroke="#00A870" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Không biết cách đặt lịch khám</li>
+      <li class="reveal"><span class="checkbox" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 17 17"><path d="M3 9 L7 13 L14 4.5" stroke="#00A870" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Không biết nhận thuốc ở đâu sau khi khám</li>
+    </ul>
+  </section>
+
+  <!-- ================= STEPS ================= -->
+  <section class="steps">
+    <div class="eyebrow-dot reveal"></div>
+    <h2 class="reveal">NEURON An Tâm giúp bạn từng bước</h2>
+    <div class="step-track">
+      <div class="step reveal">
+        <div class="step-num">1</div>
+        <div class="step-card"><span class="step-emoji" aria-hidden="true">💬</span>Chọn Tiếng Việt</div>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">2</div>
+        <div class="step-card"><span class="step-emoji" aria-hidden="true">📝</span>Trả lời bảng câu hỏi sức khỏe</div>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">3</div>
+        <div class="step-card"><span class="step-emoji" aria-hidden="true">📅</span>Đặt lịch khám trực tuyến</div>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">4</div>
+        <div class="step-card"><span class="step-emoji" aria-hidden="true">🎥</span>Khám với bác sĩ qua video</div>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">5</div>
+        <div class="step-card"><span class="step-emoji" aria-hidden="true">📨</span>Đơn thuốc được gửi trực tiếp đến nhà thuốc</div>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">6</div>
+        <div class="step-card"><span class="step-emoji" aria-hidden="true">💊</span>Dược sĩ hướng dẫn sử dụng thuốc</div>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">7</div>
+        <div class="step-card"><span class="step-emoji" aria-hidden="true">🏠</span>Nhận thuốc tại nhà (nếu đủ điều kiện)</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FEATURES ================= -->
+  <section class="features">
+    <div class="eyebrow-dot reveal"></div>
+    <h2 class="reveal">Bạn được hỗ trợ bằng tiếng Việt trong toàn bộ quá trình</h2>
+    <div class="feature-grid">
+      <div class="feature-card reveal">
+        <div class="feature-icon" aria-hidden="true">🌏</div>
+        <h3>Tiếng Việt</h3>
+        <p>Sử dụng dịch vụ bằng tiếng mẹ đẻ</p>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-icon" aria-hidden="true">👨‍⚕️</div>
+        <h3>Bác sĩ hiểu trước</h3>
+        <p>Bác sĩ xem trước tình trạng của bạn trước khi khám</p>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-icon" aria-hidden="true">💊</div>
+        <h3>Nhà thuốc được kết nối</h3>
+        <p>Đơn thuốc được gửi trực tiếp đến nhà thuốc sau khi bác sĩ kê đơn</p>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-icon" aria-hidden="true">🚚</div>
+        <h3>Theo dõi thuốc</h3>
+        <p>Theo dõi hướng dẫn dùng thuốc và tình trạng giao hàng</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PHARMACY ================= -->
+  <section class="pharmacy">
+    <div class="eyebrow-dot reveal"></div>
+    <h2 class="reveal">Nhà thuốc cũng luôn đồng hành cùng bạn</h2>
+
+    <div class="chain">
+      <div class="chain-chip reveal"><span class="chain-ico" aria-hidden="true">👨‍⚕️</span>Bác sĩ</div>
+      <svg class="chain-arrow reveal" width="20" height="24" viewBox="0 0 20 24" aria-hidden="true"><path d="M10 2 V16 M4 12 L10 19 L16 12" stroke="currentColor" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div class="chain-chip blue reveal"><span class="chain-ico" aria-hidden="true">📄</span>Đơn thuốc</div>
+      <svg class="chain-arrow reveal" width="20" height="24" viewBox="0 0 20 24" aria-hidden="true"><path d="M10 2 V16 M4 12 L10 19 L16 12" stroke="currentColor" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div class="chain-chip reveal"><span class="chain-ico" aria-hidden="true">🏪</span>Nhà thuốc</div>
+      <svg class="chain-arrow reveal" width="20" height="24" viewBox="0 0 20 24" aria-hidden="true"><path d="M10 2 V16 M4 12 L10 19 L16 12" stroke="currentColor" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div class="chain-chip blue reveal"><span class="chain-ico" aria-hidden="true">💊</span>Dược sĩ</div>
+      <svg class="chain-arrow reveal" width="20" height="24" viewBox="0 0 20 24" aria-hidden="true"><path d="M10 2 V16 M4 12 L10 19 L16 12" stroke="currentColor" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div class="chain-chip warm reveal"><span class="chain-ico" aria-hidden="true">🛵</span>Giao thuốc</div>
+    </div>
+
+    <div class="pharmacy-copy reveal">
+      <p>Sau khi bác sĩ kê đơn, <strong>đơn thuốc sẽ được gửi trực tiếp đến nhà thuốc liên kết.</strong></p>
+      <p>Nếu cần, <strong>dược sĩ sẽ hướng dẫn cách sử dụng thuốc</strong> và chuẩn bị giao thuốc tận nơi.</p>
+    </div>
+  </section>
+
+  <!-- ================= SAFETY ================= -->
+  <section class="safety">
+    <div class="eyebrow-dot reveal"></div>
+    <h2 class="reveal">An toàn và đáng tin cậy</h2>
+    <div class="shield-wrap reveal" aria-hidden="true">
+      <svg width="84" height="94" viewBox="0 0 84 94">
+        <path d="M42 4 L76 16 C76 48 68 74 42 90 C16 74 8 48 8 16 Z" fill="#E6F6EE" stroke="#00A870" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M27 46 L38 57 L58 33" stroke="#00A870" stroke-width="6.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <ul class="safety-list">
+      <li class="reveal"><span class="tick" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M2.5 7.5 L5.7 10.7 L11.5 3.5" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Hệ thống không thay thế bác sĩ.</li>
+      <li class="reveal"><span class="tick" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M2.5 7.5 L5.7 10.7 L11.5 3.5" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Mọi chẩn đoán và điều trị đều do bác sĩ quyết định.</li>
+      <li class="reveal"><span class="tick" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M2.5 7.5 L5.7 10.7 L11.5 3.5" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Dữ liệu cá nhân được bảo vệ an toàn.</li>
+      <li class="reveal"><span class="tick" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M2.5 7.5 L5.7 10.7 L11.5 3.5" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Hỗ trợ nhiều ngôn ngữ.</li>
+      <li class="reveal"><span class="tick" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M2.5 7.5 L5.7 10.7 L11.5 3.5" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Tuân thủ quy định y tế tại Nhật Bản.</li>
+    </ul>
+  </section>
+
+  <!-- ================= CLOSING ================= -->
+  <footer class="closing">
+    <span class="logo-mark" aria-hidden="true">
+      <svg width="34" height="34" viewBox="0 0 26 26">
+        <path d="M13 2 C17 6 21 9 21 14 A8 8 0 0 1 5 14 C5 9 9 6 13 2 Z" fill="#00A870"/>
+        <rect x="11.6" y="10" width="2.8" height="9" rx="1.4" fill="#fff"/>
+        <rect x="8.5" y="13.1" width="9" height="2.8" rx="1.4" fill="#fff"/>
+      </svg>
+    </span>
+    <div class="brand">NEURON An Tâm</div>
+    <div class="tagline">Đồng hành cùng người Việt tại Nhật Bản.</div>
+    <div class="closing-lines">
+      <p class="reveal">Hiểu ngôn ngữ của bạn.</p>
+      <p class="reveal">Hiểu quy trình y tế tại Nhật.</p>
+      <p class="reveal">Giúp bạn yên tâm từ lúc đặt lịch đến khi nhận thuốc.</p>
+    </div>
+  </footer>
+
+</div>
+
+<script>
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+
+</html>
